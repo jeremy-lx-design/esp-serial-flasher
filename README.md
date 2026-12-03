@@ -32,6 +32,7 @@ This library enables you to program Espressif SoCs from various host platforms u
 - **Zephyr OS** compatible devices
 - **Raspberry Pi Pico** (RP2040) and **Raspberry Pi Pico 2** (RP2350)
 - **Linux** (via UART or USB serial port, with optional GPIO control)
+- **Windows** (via USB serial port)
 
 ### Supported Target Devices (ESP device being flashed)
 
@@ -114,6 +115,7 @@ Different host platforms require specific setup procedures:
 - **[Zephyr](docs/platform-setup.md#zephyr-setup)**: Integrates as [Zephyr](https://zephyrproject.org/) module with specific Kconfig options
 - **[Raspberry Pi Pico](docs/platform-setup.md#raspberry-pi-pico-setup)**: Uses [Pico SDK](https://github.com/raspberrypi/pico-sdk)
 - **[Linux](docs/platform-setup.md#linux-setup)**: For SBCs (Raspberry Pi, BeagleBone, …) and PCs using [libgpiod](https://libgpiod.readthedocs.io/) or DTR/RTS
+- **[Windows](docs/platform-setup.md#windows-setup)**: For PCs, using the Win32 serial API and DTR/RTS
 - **[Custom platforms](docs/supporting-new-platform.md#implementation-steps)**: ESP Serial Flasher can be used as a git submodule with your own custom platform implementation
 
 For detailed setup instructions, see [Platform Setup Guide](docs/platform-setup.md).
@@ -183,6 +185,7 @@ For complete implementation examples, see the [examples](examples/) directory:
 - [ESP32 Example](examples/esp32_example/) - ESP32 family as host
 - [STM32 Example](examples/stm32_example/) - STM32 setup guide
 - [Linux Example](examples/linux_example/) - Linux host (PC or SBC such as Raspberry Pi)
+- [Windows Example](examples/windows_example/) - Windows PC as host
 - [Zephyr Example](examples/zephyr_example/) - Zephyr OS integration
 - [Raspberry Pi Pico Example](examples/pi_pico_example/) - RP2040 or RP2350 as host
 - [ESF Demo](https://github.com/Dzarda7/esf-demo) - End-to-end demo flashing ESP targets from an embedded host (M5Stack Dial) over USB CDC ACM; includes SD card image selection and on-device progress UI
