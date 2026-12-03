@@ -186,6 +186,35 @@ make
 
 See [examples/linux_example](../examples/linux_example) for a complete implementation including run-time options, wiring diagrams, and Raspberry Pi-specific setup steps.
 
+## Windows Setup
+
+**Testing Status**: Tested on Windows 11 with Visual Studio 2022 (MSVC), flashing an ESP32-S3 over USB JTAG Serial.
+
+### Prerequisites
+
+- **CMake ≥ 3.22** and Visual Studio 2022 (MSVC) with the "Desktop development with C++" workload
+- No drivers beyond the ones Windows installs for the USB-to-UART adapter or the USB JTAG Serial device
+
+### Build
+
+```
+cd examples\windows_example
+cmake -B build
+cmake --build build --config Release
+```
+
+### CMake Variables
+
+| Variable | Default | Description       |
+| -------- | ------- | ----------------- |
+| `PORT`   | —       | Must be `WINDOWS` |
+
+The port links against `setupapi` and `cfgmgr32`, which are used to recognise USB JTAG Serial devices from their USB VID/PID. With MSVC, the library is built as C11.
+
+### Example Code
+
+See [examples/windows_example](../examples/windows_example) for a complete implementation including run-time options.
+
 ## Next Steps
 
 After successful platform setup:
