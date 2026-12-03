@@ -13,6 +13,7 @@
 #include <stddef.h>
 #include <assert.h>
 #include <string.h>
+#include "esp_loader_packed.h"
 
 
 static inline uint32_t port_remaining_time(const esp_loader_t *loader)
@@ -36,12 +37,13 @@ static esp_loader_error_t spi_read(esp_loader_t *loader, uint8_t *data, uint16_t
     return err;
 }
 
-typedef struct __attribute__((packed))
-{
+ESP_LOADER_PACK_BEGIN
+typedef struct ESP_LOADER_PACKED {
     uint8_t cmd;
     uint8_t addr;
     uint8_t dummy;
 } transaction_preamble_t;
+ESP_LOADER_PACK_END
 
 typedef enum {
     TRANS_CMD_WRBUF = 0x01,

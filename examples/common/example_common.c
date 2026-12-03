@@ -8,10 +8,18 @@
 #include <stdlib.h>
 #include <string.h>
 #include <inttypes.h>
+#ifndef _WIN32
 #include <sys/param.h>
+#endif
 #include <assert.h>
 #include "esp_loader.h"
 #include "example_common.h"
+
+#define MAX_IMAGE_SEGMENTS 16 /* ESP_IMAGE_MAX_SEGMENTS in ESP-IDF */
+
+#ifndef MIN
+#define MIN(a, b) (((a) < (b)) ? (a) : (b))
+#endif
 
 #define BIN_HEADER_SIZE    0x8
 #define BIN_HEADER_EXT_SIZE 0x18
@@ -202,7 +210,12 @@ esp_loader_error_t load_ram_binary(esp_loader_t *loader, const uint8_t *bin)
     printf("Start loading\n");
     esp_loader_error_t err;
     const esp_loader_bin_header_t *header = (const esp_loader_bin_header_t *)bin;
-    esp_loader_bin_segment_t segments[header->segments];
+    esp_loader_bin_segment_t segments[MAX_IMAGE_SEGMENTS];
+
+    if (header->segments > MAX_IMAGE_SEGMENTS) {
+        printf("Too many segments in the image: %u\n", (unsigned)header->segments);
+        return ESP_LOADER_ERROR_INVALID_PARAM;
+    }
 
     // Parse segments
     uint32_t seg;

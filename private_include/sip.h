@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "esp_loader_packed.h"
+
 #define SIP_HDR_F_SYNC 0x4
 #define SIP_IFIDX_MASK 0xf0
 #define SIP_IFIDX_S 4
@@ -23,8 +25,8 @@ typedef enum {
     SIP_CMD_ID_BOOTUP = 5,
 } sip_cmd_id_t;
 
-typedef struct __attribute__((packed))
-{
+ESP_LOADER_PACK_BEGIN
+typedef struct ESP_LOADER_PACKED {
     uint8_t tid;
     uint8_t ac;
     uint8_t p2p: 1,
@@ -32,16 +34,14 @@ typedef struct __attribute__((packed))
     uint8_t hw_kid;
 } sip_tx_data_info_t;
 
-typedef struct __attribute__((packed))
-{
+typedef struct ESP_LOADER_PACKED {
     union {
         uint32_t cmdid;
         sip_tx_data_info_t dinfo;
     } u;
 } sip_tx_info_t;
 
-typedef struct __attribute__((packed))
-{
+typedef struct ESP_LOADER_PACKED {
     uint8_t fc[2];
     uint16_t len; // Length of packet, including the header itself, must align to 4
     union {
@@ -51,14 +51,13 @@ typedef struct __attribute__((packed))
     uint32_t sequence_num;
 } sip_header_t;
 
-typedef struct __attribute__((packed))
-{
+typedef struct ESP_LOADER_PACKED {
     uint32_t addr;
     uint32_t len;
 } sip_cmd_write_memory;
 
-typedef struct __attribute__((packed))
-{
+typedef struct ESP_LOADER_PACKED {
     uint32_t boot_addr;
     uint32_t discard_link;
 } sip_cmd_bootup;
+ESP_LOADER_PACK_END
